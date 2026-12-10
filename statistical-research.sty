@@ -1,0 +1,182 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{statistical-research}[2026/12/10 Layout from supplied 2022 DOCX]
+\RequirePackage{iftex}
+\ifXeTeX\else
+  \PackageError{statistical-research}{Use XeLaTeX}{Select XeLaTeX in TeXPage settings.}
+\fi
+\RequirePackage[a4paper,top=20mm,bottom=20mm,left=31.696mm,right=31.696mm,footskip=15mm]{geometry}
+% Word 使用磅(bp)，不是 TeX 点(pt)：五号=10.5bp；固定行距=18bp。
+\RequirePackage{amsmath,amssymb,bm}
+\RequirePackage{graphicx,array,tabularx,siunitx,caption}
+\RequirePackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\RequirePackage{perpage}
+\RequirePackage[authoryear,round]{natbib}
+\RequirePackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+
+% 优先采用用户上传的字体，其次系统同名字体，最后 Fandol/TeX Gyre。
+% 严格模式在 main.tex 中开启；缺少原字体时停止，防止误投替代字体版。
+\newif\ifsrstrictfonts
+\newif\ifsrfontfallback
+\newcommand{\srmissing}[1]{\global\srfontfallbacktrue
+  \PackageWarningNoLine{statistical-research}{FONT SUBSTITUTION: #1}}
+\IfFileExists{fonts/simsun.ttc}{
+  \setCJKmainfont[Path=fonts/,AutoFakeBold=2]{simsun.ttc}
+  \setCJKfamilyfont{zhsong}[Path=fonts/,AutoFakeBold=2]{simsun.ttc}
+}{\IfFontExistsTF{SimSun}{
+  \setCJKmainfont[AutoFakeBold=2]{SimSun}
+  \setCJKfamilyfont{zhsong}[AutoFakeBold=2]{SimSun}
+}{\setCJKmainfont{FandolSong-Regular.otf}
+  \setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}\srmissing{SimSun}}}
+% 图中数字也按原要求使用宋体字形。
+\IfFileExists{fonts/simsun.ttc}{\newfontfamily\srdigitfont[Path=fonts/]{simsun.ttc}}
+ {\IfFontExistsTF{SimSun}{\newfontfamily\srdigitfont{SimSun}}
+  {\newfontfamily\srdigitfont{FandolSong-Regular.otf}}}
+\IfFileExists{fonts/simhei.ttf}{
+  \setCJKfamilyfont{zhhei}[Path=fonts/]{simhei.ttf}
+}{\IfFontExistsTF{SimHei}{\setCJKfamilyfont{zhhei}{SimHei}}
+ {\setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}\srmissing{SimHei}}}
+\IfFileExists{fonts/simfang.ttf}{
+  \setCJKfamilyfont{zhfs}[Path=fonts/]{simfang.ttf}
+}{\IfFontExistsTF{FangSong}{\setCJKfamilyfont{zhfs}{FangSong}}
+ {\setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}\srmissing{FangSong}}}
+\IfFileExists{fonts/simkai.ttf}{
+  \setCJKfamilyfont{zhkai}[Path=fonts/]{simkai.ttf}
+}{\IfFontExistsTF{KaiTi}{\setCJKfamilyfont{zhkai}{KaiTi}}
+ {\setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}\srmissing{KaiTi}}}
+\IfFileExists{fonts/FZXBSK.TTF}{
+  \setCJKfamilyfont{srtitle}[Path=fonts/]{FZXBSK.TTF}
+}{\IfFontExistsTF{方正小标宋_GBK}{\setCJKfamilyfont{srtitle}{方正小标宋_GBK}}
+ {\setCJKfamilyfont{srtitle}{FandolSong-Bold.otf}\srmissing{FZXiaoBiaoSong GBK (Chinese title)}}}
+\IfFileExists{fonts/times.ttf}{
+  \setmainfont[Path=fonts/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,
+    BoldItalicFont=timesbi.ttf]{times.ttf}
+}{\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}
+ {\setmainfont{TeX Gyre Termes}\srmissing{Times New Roman}}}
+\providecommand{\songti}{\CJKfamily{zhsong}}
+\providecommand{\heiti}{\CJKfamily{zhhei}}
+\providecommand{\fangsong}{\CJKfamily{zhfs}}
+\providecommand{\kaishu}{\CJKfamily{zhkai}}
+% 圈码属于 Unicode 符号区；显式交给中文字体，避免 Times 缺字。
+\xeCJKDeclareCharClass{CJK}{"2460 -> "2473}
+\newcommand{\srsize}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\renewcommand{\normalsize}{\srsize{10.5}{18}}
+\renewcommand{\small}{\srsize{9}{13}}
+\renewcommand{\footnotesize}{\srsize{7.5}{11}}
+\AtBeginDocument{%
+  \ifsrstrictfonts\ifsrfontfallback
+    \PackageError{statistical-research}{Required original fonts missing}
+    {Upload all fonts listed in README.txt; preview substitutions are not submission fonts.}
+  \fi\fi
+  \normalfont\songti\normalsize
+  \setlength{\parindent}{2\ccwd}\setlength{\parskip}{0pt}
+  \setlength{\mathindent}{2\ccwd}
+  \setlength{\abovedisplayskip}{6bp}\setlength{\belowdisplayskip}{6bp}
+  \postdisplaypenalty=10000
+  \hypersetup{pdfauthor={},pdftitle={}}}
+\linespread{1}
+\pagestyle{plain}
+\setcounter{secnumdepth}{4}
+\ctexset{
+ section={name={,、},number=\chinese{section},format=\centering\fangsong\srsize{14}{18},
+   beforeskip=12bp,afterskip=6bp,aftername={},fixskip=true},
+ subsection={name={（,）},number=\chinese{subsection},format=\heiti\srsize{12}{18},
+   indent=2\ccwd,beforeskip=6bp,afterskip=6bp,aftername={},fixskip=true},
+ subsubsection={name={,．},number=\arabic{subsubsection},format=\songti\srsize{10.5}{18},
+   indent=2\ccwd,beforeskip=6bp,afterskip=6bp,aftername={},fixskip=true},
+ paragraph={name={（,）},number=\arabic{paragraph},format=\songti\srsize{10.5}{18},
+   indent=2\ccwd,beforeskip=0bp,afterskip=0bp,aftername={},runin=true}}
+\newcommand{\sreqref}[1]{式（\ref{#1}）}
+\newcommand{\where}{\par\noindent 其中，}
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\bm{#1}}
+% 普通注：每页从①重排；基金星号独立，不占用普通脚注计数。
+\MakePerPage{footnote}
+\newcommand{\srcircled}[1]{\ifcase#1\or ①\or ②\or ③\or ④\or ⑤\or ⑥\or ⑦\or ⑧\or ⑨\or ⑩\or ⑪\or ⑫\or ⑬\or ⑭\or ⑮\or ⑯\or ⑰\or ⑱\or ⑲\or ⑳\else\textcircled{\scriptsize#1}\fi}
+\renewcommand{\thefootnote}{\srcircled{\value{footnote}}}
+\newcommand{\srfundingnote}[1]{\begingroup
+  \renewcommand{\thefootnote}{*}\footnotetext[0]{\heiti 基金项目：\songti #1}\endgroup}
+\renewcommand{\@makefntext}[1]{\parindent=2\ccwd\noindent
+  \hb@xt@1.5\ccwd{\hss\normalfont\@thefnmark\hspace{.3\ccwd}}#1}
+\newif\ifsranonymous
+\sranonymoustrue
+\newcommand{\srtitlecn}{}
+\newcommand{\srtitleen}{}
+\newcommand{\srauthorcn}{}
+\newcommand{\srauthoren}{}
+\newcommand{\srfunding}{}
+\newcommand{\srabstractcn}{}
+\newcommand{\srabstracten}{}
+\newcommand{\srkeywordscn}{}
+\newcommand{\srkeywordsen}{}
+\newcommand{\srclassification}{}
+\newcommand{\makesrtitle}{%
+  {\centering\CJKfamily{srtitle}\srsize{22}{28}\srtitlecn
+    \ifx\srfunding\@empty\else\textsuperscript{\normalfont *}\fi\par}
+  \ifx\srfunding\@empty\else\srfundingnote{\srfunding}\fi
+  \ifsranonymous\else
+    {\centering\kaishu\srsize{16}{22}\srauthorcn\par}\fi
+  \vspace{8bp}
+  {\fangsong\normalsize\noindent 内容提要：\srabstractcn\par
+   \noindent 关键词：\srkeywordscn\par}
+  {\noindent 中图分类号：\srclassification\hspace{2\ccwd}文献标识码：A\par}
+  \vspace{8bp}
+  {\centering\normalfont\srsize{22}{28}\srtitleen\par}
+  \ifsranonymous\else
+    {\centering\normalfont\srsize{16}{22}\srauthoren\par}\fi
+  \vspace{6bp}
+  {\normalfont\normalsize\noindent Abstract: \srabstracten\par
+   \noindent Key words: \srkeywordsen\par}
+  \vspace{6bp}}
+\newcommand{\srauthorbio}[1]{\ifsranonymous\else
+  \par\vspace{6bp}{\noindent\heiti 作者简介\par}
+  {\songti\normalsize #1\par}\fi}
+% 表格不用 booktabs：原文件明确要求纵栏之间有细分隔线。
+\sisetup{detect-all,group-digits=false,table-number-alignment=center,
+  round-mode=places,round-precision=4}
+\newcommand{\srtablefont}{\songti\srsize{9}{13}}
+\newcommand{\srnotefont}{\songti\srsize{7.5}{11}}
+\newcommand{\srthickline}{\noalign{\hrule height .8bp}}
+\newcommand{\srthinline}{\noalign{\hrule height .3bp}}
+% #1=表题，#2=计量单位（可空）；序号距表左线两字，单位距右线两字。
+\newcommand{\srtablecaption}[2]{%
+  \refstepcounter{table}\par
+  {\heiti\srsize{9}{13}\noindent%
+   \hbox to\linewidth{%
+     \rlap{\hspace*{2\ccwd}表\thetable}%
+     \hfil#1\hfil
+     \llap{\if\relax\detokenize{#2}\relax\else（#2）\fi\hspace*{2\ccwd}}}%
+   \par}\nobreak\vspace{2bp}}
+\newcommand{\srtablenote}[1]{\par\vspace{2bp}{\srnotefont\noindent #1\par}}
+\DeclareCaptionFont{srfig}{\songti\srsize{9}{13}}
+\captionsetup[figure]{font=srfig,labelsep=quad,skip=4bp}
+\renewcommand{\figurename}{图}
+\pgfplotsset{srplot/.style={
+ width=12cm,height=4cm,scale only axis,axis lines=box,
+ axis line style={black,line width=.25bp},tick style={black,line width=.25bp},
+ tick align=inside,xtick pos=left,ytick pos=left,
+ scaled ticks=false,enlargelimits=false,axis background/.style={fill=white},
+ font=\srdigitfont\songti\srsize{7.5}{9},
+ tick label style={font=\srdigitfont\songti\srsize{7.5}{9}},
+ legend style={draw=none,fill=none,font=\srdigitfont\songti\srsize{7.5}{9},
+   at={(.03,.97)},anchor=north west},
+ grid=none,no markers,every axis plot/.append style={black,line width=.4bp},
+ cycle list={{black,solid},{black,dashed},{black,dotted},{black,dashdotted}}}}
+\newcommand{\srplotunits}[2]{%
+  \node[anchor=north west,inner sep=2bp] at (rel axis cs:0,1) {#1};
+  \node[anchor=south east,inner sep=2bp] at (rel axis cs:1,0) {#2};}
+% 原文件未规定图题字号、文献标题字号/间距、页码字号；此处按相邻格式取值。
+\bibpunct{（}{）}{；}{a}{，}{，}
+\setcitestyle{aysep={，},yysep={，},notesep={，}}
+\renewcommand{\bibsection}{\par\vspace{8bp}{\noindent\heiti\srsize{9}{13}参考文献\par}\vspace{3bp}}
+\renewcommand{\bibfont}{\fangsong\srsize{7.5}{11}}
+\renewcommand{\bibnumfmt}[1]{[#1]}
+\setlength{\bibsep}{0bp}
+\setlength{\bibhang}{2\ccwd}
+% 保留作者—年份正文引用，同时让文后参考文献显示[1]等顺序号。
+\renewcommand{\NAT@biblabel}[1]{[#1]}
+\renewcommand{\bibpreamble}{\let\@biblabel\NAT@biblabel
+  \let\@bibsetup\NAT@bibsetnum}
+\renewcommand{\NAT@spacechar}{}
+\endinput

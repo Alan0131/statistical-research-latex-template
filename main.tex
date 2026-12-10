@@ -1,0 +1,136 @@
+% !TeX program = xelatex
+
+\documentclass[UTF8,a4paper,zihao=5,fontset=none,fleqn]{ctexart}
+\usepackage{statistical-research}
+
+% 投稿默认匿名\sranonymoustrue。拟录用后改为 \sranonymousfalse，显示中英文署名和作者简介。
+\sranonymoustrue
+
+\srstrictfontstrue
+
+\renewcommand{\srtitlecn}{中文大标题}
+\renewcommand{\srtitleen}{EN TITLE}
+\renewcommand{\srauthorcn}{课题组}
+\renewcommand{\srauthoren}{Research Group}
+
+% 无基金时设为 {}；投稿时须隐去学校等可识别信息。
+\renewcommand{\srfunding}{}
+
+% 中图分类号
+\renewcommand{\srclassification}{C813, F222} % 按实际选题更换
+
+% 中文摘要300～500字：内容、创新与结论、建议或实践意义、后续研究。
+% 摘要中不用①②③，英文摘要不列JEL分类号。
+\renewcommand{\srabstractcn}{%
+本文以具体研究问题为出发点，围绕研究对象的测度、影响机制与经验检验展开分析，旨在回应相关领域在统计口径、识别方法和结果解释方面的现实需要。首先，说明研究背景、样本范围、数据来源和主要变量的构造方式；其次，在明确理论假设与适用条件的基础上建立分析框架，并采用与数据结构相适应的估计方法；最后，通过替代指标、样本调整和模型比较考察结论的稳健性。本文的主要创新体现在研究视角、指标设计或方法应用方面，具体结论应以真实研究结果替换本段文字，并报告关键效应的方向、大小及其统计含义。依据分析结果，进一步提出有针对性的政策建议，说明研究对统计实践、公共决策或相关主体行为的指导作用。同时，客观交代样本覆盖、测量误差或识别条件等方面的局限，明确后续研究可以完善的方向。此段仅为摘要结构占位示例，不代表任何实证发现，正式投稿前应整体替换。}
+\renewcommand{\srkeywordscn}{关键词1；关键词2；关键词3；关键词4}
+\renewcommand{\srabstracten}{%
+Replace this paragraph with an English abstract corresponding to the Chinese abstract. State the research question, data, methods, contributions, principal findings, practical implications, limitations, and directions for further research. Report actual results rather than the placeholder descriptions used in this template. Do not include JEL classification codes.}
+\renewcommand{\srkeywordsen}{Keyword One; Keyword Two; Keyword Three; Keyword Four}
+
+
+\begin{document}
+\makesrtitle
+
+\section{引言}
+
+本文为可编辑的排版示例。请用实际研究内容替换全部占位文字、数据、图形和文献。
+正文首行缩进两个汉字，使用五号宋体，基线间距为固定18磅。
+全文不超过1.8万字，包含中英文摘要及参考文献；参考文献不超过30条。
+缩写首次出现应先给出中文或英文全称，例如研究与试验发展（R\&D）。
+
+叙述式引用示例：\citet{ma2021}；两位作者示例：\citet{gibson2003}。
+括注式引用示例：\citep{ma2021,gibson2003}。
+下列文献仅用于展示引用方式，正式写作应按实际引用替换，并保证正文与文后条目一一对应。
+普通说明使用脚注。\footnote{此处是普通脚注示例，采用圈码，并按最终分页从①重新编号。}
+
+\section{理论分析与研究方法}
+\subsection{模型设定}
+\subsubsection{基本假设。}
+三级标题独占一行，题目末尾加句号。
+\paragraph{识别条件}
+四级标题与正文连排。段内若须列项，使用①研究对象；②变量构造；③估计方法。
+
+公式另起一行，左端缩进两字，序号在右端并全文连续编号：
+\begin{equation}\label{eq:model}
+ y_i=\alpha+\vect{x}_i^{\mathsf T}\vect{\beta}+\varepsilon_i,
+ \qquad i=1,\ldots,n .
+\end{equation}
+\where $y_i$为被解释变量，$\vect{x}_i$为解释变量向量，
+$\vect{\beta}$为系数向量，$\varepsilon_i$为扰动项。
+正文引用写作\sreqref{eq:model}，变量用数学模式，例如$y_i$、$\alpha$；
+矩阵与向量用粗斜体，例如$\mat{X}$和$\vect{\beta}$。
+
+\subsection{数据与变量}
+年份区间写作2010—2015年，其他数值区间写作1～2，列号写作列（3）～（5）。
+百分比写作1\%～5\%，变化幅度写作“提高1个百分点”。
+整数位不超过5位，小数位不超过4位；例如将123456元改写为12.35万元。
+
+\section{实证结果}
+\subsection{描述性统计}
+表\ref{tab:demo}为格式示例，表中数据为虚构数值。
+表题在表上方居中，表序号位于左侧，计量单位置于右上角括号内。
+上下边线较粗，表头分隔线和纵栏分隔线较细。
+
+\begin{table}[htbp]
+\centering
+\begin{minipage}{\linewidth}
+\srtablecaption{主要变量描述性统计（示例）}{\%}\label{tab:demo}
+{\srtablefont\setlength{\tabcolsep}{5bp}\setlength{\arrayrulewidth}{.3bp}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{X|S[table-format=2.2,round-precision=2]|S[table-format=2.2,round-precision=2]|S[table-format=2.2,round-precision=2]}
+\srthickline
+变量 & {均值} & {标准差} & {中位数} \\
+\srthinline
+指标甲 & 12.35 & 1.23 & 12.10 \\
+指标乙 & 8.60 & 2.15 & 8.40 \\
+指标丙 & 5.20 & 0.86 & 5.05 \\
+\srthickline
+\end{tabularx}}
+\srtablenote{注：本表数值仅供排版演示；变量若为公式变量，使用数学模式，如$x_i$。}
+\srtablenote{资料来源：正式投稿时填写实际来源。}
+\end{minipage}
+\end{table}
+
+\subsection{趋势分析}
+图\ref{fig:demo}展示黑白线型示例。单图绘图区为12\,cm$\times$4\,cm，
+曲线仅用实线、虚线区分，不加数据点标志。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[srplot,xmin=2010,xmax=2015,ymin=0,ymax=10,
+  xtick={2010,2011,2012,2013,2014,2015},ytick={0,2,4,6,8,10},
+  xticklabel style={/pgf/number format/1000 sep={}},
+  legend style={at={(.50,.97)},anchor=north}]
+\addplot[solid] coordinates {(2010,2)(2011,3)(2012,4)(2013,5)(2014,6)(2015,7)};
+\addlegendentry{指标甲}
+\addplot[dashed] coordinates {(2010,1)(2011,2)(2012,3)(2013,4)(2014,5)(2015,6)};
+\addlegendentry{指标乙}
+\srplotunits{（\%）}{（年）}
+\end{axis}
+\end{tikzpicture}
+\caption{主要指标变化趋势（虚构数据）}\label{fig:demo}
+\end{figure}
+
+\section{结论与建议}
+在此总结主要发现、创新、适用条件和建议，避免超出分析证据。
+附件在正文中通过脚注说明。\footnote{因篇幅所限，稳健性检验结果以附表1展示，见《统计研究》网站所列附件。下同。}
+后续附件可简写。\footnote{因篇幅所限，补充统计结果以附表2展示。}
+如只有一个附件，应写作“因篇幅所限，……以附表形式展示，见《统计研究》网站所列附件。”
+
+% ========= 参考文献=========
+% 中文按第一作者拼音排序，置于英文之前；英文按第一作者姓排序。
+% 可选参数控制正文作者-年份引用；3人以上写“甲等”，英文也写“A等”。
+% 同一作者同年多篇须同时在可选参数、正文年份和文后年份标a/b。
+
+\begin{thebibliography}{30}
+\bibitem[马彪等(2021)]{ma2021}
+马彪，彭超，薛岩，等．农产品电商会影响我国家庭农场的收入吗?[J]．统计研究，2021，38(9):101-113．
+\bibitem[Gibson和Vermeulen(2003)]{gibson2003}
+Gibson C, Vermeulen F. A Healthy Divide: Subgroups as a Stimulus for Team Learning Behavior[J]. Administrative Science Quarterly, 2003, 48(2):202-239.
+\end{thebibliography}
+
+% 匿名投稿时整块隐藏；拟录用后设 \sranonymousfalse。
+\srauthorbio{张三，某大学某学院教授。研究方向为统计方法。\par
+李四（通讯作者），某大学某学院博士研究生。研究方向为经济统计。电子邮箱：\href{mailto:name@example.com}{\nolinkurl{name@example.com}}。}
+\end{document}
